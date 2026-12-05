@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Home from "./Home"
-import axios from "axios";
+import API from "../axios";
 
 const Navbar = ({ onSelectCategory, onSearch }) => {
   const getInitialTheme = () => {
@@ -20,7 +20,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
 
   const fetchData = async (value) => {
     try {
-      const response = await axios.get("http://localhost:8080/api/product");
+      const response = await API.get("/product");
       setSearchResults(response.data);
       console.log(response.data);
     } catch (error) {
@@ -33,8 +33,9 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
     if (value.length >= 1) {
       setShowSearchResults(true)
     try {
-      const response = await axios.get(
-        `http://localhost:8080/api/product/search?keyword=${value}`
+      const response = await API.get(
+        "/product/search",
+        { params: { keyword: value } }
       );
       setSearchResults(response.data);
       setNoResults(response.data.length === 0);

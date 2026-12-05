@@ -1,6 +1,6 @@
 import React, { useContext, useState, useEffect } from "react";
 import AppContext from "../Context/Context";
-import axios from "axios";
+import API from "../axios";
 import CheckoutPopup from "./CheckoutPopup.jsx";
 import { Button } from 'react-bootstrap';
 
@@ -15,14 +15,14 @@ const Cart = () => {
     const fetchImagesAndUpdateCart = async () => {
       console.log("Cart", cart);
       try {
-        const response = await axios.get("/products");
+        const response = await API.get("/products");
         const backendProductprodIds = response.data.map((product) => product.prodId);
 
         const updatedCartItems = cart.filter((item) => backendProductprodIds.includes(item.prodId));
         const cartItemsWithImages = await Promise.all(
           updatedCartItems.map(async (item) => {
             try {
-              const response = await axios.get(
+              const response = await API.get(
                 `/product/${item.prodId}/image`,
                 { responseType: "blob" }
               );
@@ -107,8 +107,8 @@ const Cart = () => {
           new Blob([JSON.stringify(updatedProductData)], { type: "application/json" })
         );
   
-        await axios
-          .put(`http://localhost:8080/api/product/${item.prodId}`, cartProduct, {
+        await API
+          .put(`/product/${item.prodId}`, cartProduct, {
             headers: {
               "Content-Type": "multipart/form-data",
             },
