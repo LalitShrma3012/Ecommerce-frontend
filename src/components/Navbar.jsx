@@ -34,7 +34,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
       setShowSearchResults(true)
     try {
       const response = await API.get(
-        "/product/search",
+        "/api/product/search",
         { params: { keyword: value } }
       );
       setSearchResults(response.data);
@@ -76,7 +76,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
       <header>
         <nav className="navbar navbar-expand-lg fixed-top">
           <div className="container-fluid">
-            <a className="navbar-brand" href="http://localhost:5173/">
+            <a className="navbar-brand" href="https://frontendecommerce-hiholm5ru-abcd-530f.vercel.app">
               E-Commerce
             </a>
             <button
@@ -101,7 +101,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link" href="/add_product">
+                  <a className="nav-link" href="/api/add_product">
                     Add Product
                   </a>
                 </li>

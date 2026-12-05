@@ -45,7 +45,7 @@ export const AppProvider = ({ children }) => {
 
   const refreshData = async () => {
     try {
-      const response = await API.get("/products");
+      const response = await API.get("/api/products");
       setData(response.data);
     } catch (error) {
       setIsError(error.message);

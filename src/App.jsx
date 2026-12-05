@@ -29,9 +29,9 @@ function App() {
           path="/"
           element={<Home selectedCategory={selectedCategory} />}
         />
-        <Route path="/add_product" element={<AddProduct />} />
-        <Route path="/product" element={<Product />} />
-        <Route path="/product/:prodId" element={<Product />} />
+        <Route path="/api/add_product" element={<AddProduct />} />
+        <Route path="/api/product" element={<Product />} />
+        <Route path="/api/product/:prodId" element={<Product />} />
         <Route path="/cart" element={<Cart />} />
       </Routes>
     </BrowserRouter>

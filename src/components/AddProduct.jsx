@@ -36,7 +36,7 @@ const AddProduct = () => {
     );
 
     API
-      .post("/product", formData, {
+      .post("/api/product", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
