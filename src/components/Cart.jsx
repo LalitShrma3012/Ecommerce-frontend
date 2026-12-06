@@ -15,7 +15,7 @@ const Cart = () => {
     const fetchImagesAndUpdateCart = async () => {
       console.log("Cart", cart);
       try {
-        const response = await API.get("api/products");
+        const response = await API.get("/products");
         const backendProductprodIds = response.data.map((product) => product.prodId);
 
         const updatedCartItems = cart.filter((item) => backendProductprodIds.includes(item.prodId));
@@ -23,7 +23,7 @@ const Cart = () => {
           updatedCartItems.map(async (item) => {
             try {
               const response = await API.get(
-                `/api/product/${item.prodId}/image`,
+                `/product/${item.prodId}/image`,
                 { responseType: "blob" }
               );
               const imageFile = await converUrlToFile(response.data, response.data.imageName);
@@ -108,7 +108,7 @@ const Cart = () => {
         );
   
         await API
-          .put(`/api/product/${item.prodId}`, cartProduct, {
+          .put(`/product/${item.prodId}`, cartProduct, {
             headers: {
               "Content-Type": "multipart/form-data",
             },

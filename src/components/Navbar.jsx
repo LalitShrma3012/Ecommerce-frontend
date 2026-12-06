@@ -76,7 +76,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
       <header>
         <nav className="navbar navbar-expand-lg fixed-top">
           <div className="container-fluid">
-            <a className="navbar-brand" href="https://frontendecommerce-hiholm5ru-abcd-530f.vercel.app">
+            <a className="navbar-link" href="/">
               E-Commerce
             </a>
             <button
@@ -101,7 +101,7 @@ const Navbar = ({ onSelectCategory, onSearch }) => {
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link" href="/api/add_product">
+                  <a className="nav-link" href="/add_product">
                     Add Product
                   </a>
                 </li>

@@ -15,7 +15,7 @@ const Product = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await axios.get(`/api/product/${prodId}`);
+        const response = await axios.get(`/product/${prodId}`);
         setProduct(response.data);
         if (response.data.imageName) {
           fetchImage();
@@ -27,7 +27,7 @@ const Product = () => {
 
     const fetchImage = async () => {
       const response = await axios.get(
-        `/api/product/${prodId}/image`,
+        `/product/${prodId}/image`,
         { responseType: "blob" }
       );
       setImageUrl(URL.createObjectURL(response.data));
@@ -38,7 +38,7 @@ const Product = () => {
 
   const deleteProduct = async () => {
     try {
-      await axios.delete(`/api/product/${prodId}`);
+      await axios.delete(`/product/${prodId}`);
       removeFromCart(prodId);
       console.log("Product deleted successfully");
       alert("Product deleted successfully");
@@ -50,7 +50,7 @@ const Product = () => {
   };
 
   const handleEditClick = () => {
-    navigate(`/api/product/update/${prodId}`);
+    navigate(`/product/update/${prodId}`);
   };
 
   const handlAddToCart = () => {

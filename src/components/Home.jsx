@@ -22,7 +22,7 @@ const Home = ({ selectedCategory }) => {
           data.map(async (product) => {
             try {
               const response = await API.get(
-                `/api/product/${product.prodId}/image`,
+                `/product/${product.prodId}/image`,
                 { responseType: "blob" }
               );
               const imageUrl = URL.createObjectURL(response.data);
@@ -94,7 +94,7 @@ const Home = ({ selectedCategory }) => {
                 key={prodId}
               >
                 <Link
-                  to={`/api/product/${prodId}`}
+                  to={`/product/${prodId}`}
                   style={{ textDecoration: "none", color: "inherit" }}
                 >
                   <img
